@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% set page = 'predict' %}
+{% block title %}Predict - Image Classifier{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Image Prediction</h1>
+    <p>Upload an image and the model will predict its class with a confidence score.</p>
+</div>
+
+{% if error %}
+    <div class="alert error">{{ error }}</div>
+{% endif %}
+
+{% if not info.exists %}
+    <div class="alert warn">
+        No trained model found. Open the <strong>Training</strong> page to train one first.
+    </div>
+{% endif %}
+
+<div class="grid grid-2">
+
+    <!-- ---------------- Upload ---------------- -->
+    <div class="card">
+        <div class="card-head">
+            <h2>Upload Image</h2>
+            <span class="hint">JPG &middot; PNG &middot; BMP &middot; WEBP</span>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="/predict" enctype="multipart/form-data">
+                <label class="dropzone" for="image-input">
+                    <div class="icon">⬆</div>
+                    <div class="title" id="file-title">Choose an image</div>
+                    <div class="sub" id="file-sub">Click to browse from your device</div>
+                    <img id="preview" alt="preview">
+                    <input type="file" id="image-input" name="image" accept="image/*">
+                </label>
+
+                <button type="submit" class="btn full" style="margin-top:16px;">
+                    Classify Image
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ---------------- Result ---------------- -->
+    <div class="card">
+        <div class="card-head">
+            <h2>Prediction Result</h2>
+            {% if results %}<span class="badge ok">Completed</span>{% endif %}
+        </div>
+        <div class="card-body">
+            {% if results %}
+                <div class="result-top">
+                    <img src="{{ image_url }}" class="result-image" alt="uploaded image">
+                    <div>
+                        <div class="label-sub">Predicted class</div>
+                        <div class="label-name">{{ best[0] }}</div>
+                        <div class="label-sub">Confidence: <strong>{{ best[1] }}%</strong></div>
+                    </div>
+                </div>
+
+                <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+                    ALL CLASS PROBABILITIES
+                </div>
+
+                {% for name, score in results %}
+                    <div class="bar-row {% if loop.first %}first{% endif %}">
+                        <div class="bar-top">
+                            <span class="name">{{ name }}</span>
+                            <span class="pct">{{ score }}%</span>
+                        </div>
+                        <div class="bar"><span style="width: {{ score }}%"></span></div>
+                    </div>
+                {% endfor %}
+
+                {% if saved %}
+                    <div class="alert info" style="margin:18px 0 0;font-size:12.5px;">
+                        Report saved automatically to <code>{{ saved }}</code>
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="empty">
+                    <div class="icon">🖼</div>
+                    No prediction yet.<br>Upload an image to see the result.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- ---------------- Model info ---------------- -->
+<div class="card" style="margin-top:20px;">
+    <div class="card-head">
+        <h2>Model Information</h2>
+        {% if info.exists %}
+            <span class="badge ok">Model loaded</span>
+        {% else %}
+            <span class="badge no">Not available</span>
+        {% endif %}
+    </div>
+
+    {% if info.exists %}
+        <div class="grid grid-3" style="gap:0;border-bottom:1px solid var(--border);">
+            <div class="stat"><div class="value brand">{{ info.count }}</div><div class="label">Classes</div></div>
+            <div class="stat"><div class="value">{{ info.size }} MB</div><div class="label">Model size</div></div>
+            <div class="stat"><div class="value" style="font-size:16px;">{{ info.date }}</div><div class="label">Last trained</div></div>
+        </div>
+        <div class="card-body">
+            <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">CLASS LABELS</div>
+            <div class="chips">
+                {% for name in info.classes %}<span class="chip">{{ name }}</span>{% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <div class="card-body">
+            <div class="empty">Train a model to see its information here.</div>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    // معاينة الصورة قبل رفعها
+    const input = document.getElementById('image-input');
+    const preview = document.getElementById('preview');
+    const title = document.getElementById('file-title');
+    const sub = document.getElementById('file-sub');
+
+    input.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        title.textContent = file.name;
+        sub.textContent = (file.size / 1024).toFixed(0) + ' KB — ready to classify';
+
+        const reader = new FileReader();
+        reader.onload = e => { preview.src = e.target.result; preview.style.display = 'inline-block'; };
+        reader.readAsDataURL(file);
+    });
+</script>
+
+{% endblock %}

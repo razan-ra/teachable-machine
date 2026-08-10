@@ -1,0 +1,8 @@
+[2026-08-08 19:15:08] 2.jpg
+  Prediction : roses  (99.93%)
+    - roses           99.93%
+    - tulips          0.05%
+    - daisy           0.01%
+    - dandelion       0.00%
+    - sunflowers      0.00%
+

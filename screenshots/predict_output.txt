@@ -1,0 +1,15 @@
+$ python predict.py test_images/photo.jpg
+Loading model ...
+
+=========================================
+Image      : test_images/photo.jpg
+Prediction : daisy
+Confidence : 98.42%
+=========================================
+
+All class probabilities:
+  - daisy                98.42%
+  - dandelion            0.02%
+  - roses                0.08%
+  - sunflowers           0.31%
+  - tulips               1.17%

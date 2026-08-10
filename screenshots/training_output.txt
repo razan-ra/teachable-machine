@@ -1,0 +1,78 @@
+=======================================================
+تدريب موديل تصنيف الصور
+إصدار TensorFlow: 2.21.0
+الجهاز المستخدم: CPU (التدريب أبطأ لكنه يعمل بشكل جيد)
+=======================================================
+
+[1/6] تجهيز مجموعة البيانات ...
+   ملف البيانات موجود مسبقاً، تم تخطي التنزيل.
+   البيانات مفكوكة مسبقاً، تم تخطي فك الضغط.
+   الكلاسات الموجودة:
+      - daisy           633 صورة
+      - dandelion       898 صورة
+      - roses           641 صورة
+      - sunflowers      699 صورة
+      - tulips          799 صورة
+
+[2/6] تنظيف الصور التالفة ...
+   عدد الصور التالفة المحذوفة: 0
+
+[3/6] تجهيز الصور ...
+Found 3670 files belonging to 5 classes.
+Using 2936 files for training.
+Found 3670 files belonging to 5 classes.
+Using 734 files for validation.
+   أسماء الكلاسات: ['daisy', 'dandelion', 'roses', 'sunflowers', 'tulips']
+
+[4/6] بناء الموديل ...
+
+[5/6] بدء التدريب (5 جولات) ...
+   قد يستغرق هذا عدة دقائق، الرجاء الانتظار.
+
+C:\Users\H\AppData\Roaming\Python\Python313\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/5
+
+92/92 ━━━━━━━━━━━━━━━━━━━━ 64s 649ms/step - accuracy: 0.6703 - loss: 0.8656 - val_accuracy: 0.8406 - val_loss: 0.4768
+Epoch 2/5
+
+92/92 ━━━━━━━━━━━━━━━━━━━━ 60s 656ms/step - accuracy: 0.8263 - loss: 0.4767 - val_accuracy: 0.8665 - val_loss: 0.3859
+Epoch 3/5
+
+92/92 ━━━━━━━━━━━━━━━━━━━━ 63s 687ms/step - accuracy: 0.8617 - loss: 0.3850 - val_accuracy: 0.8747 - val_loss: 0.3578
+Epoch 4/5
+
+92/92 ━━━━━━━━━━━━━━━━━━━━ 80s 668ms/step - accuracy: 0.8713 - loss: 0.3522 - val_accuracy: 0.8760 - val_loss: 0.3439
+Epoch 5/5
+
+92/92 ━━━━━━━━━━━━━━━━━━━━ 61s 659ms/step - accuracy: 0.8893 - loss: 0.3178 - val_accuracy: 0.8828 - val_loss: 0.3227
+   تم حفظ منحنيات التدريب في: screenshots/training_curves.png
+
+[6/6] تقييم الموديل ...
+   الخطأ (Loss)     : 0.3227
+   الدقة (Accuracy) : 88.28%
+
+   Confusion Matrix (الصفوف = الحقيقي، الأعمدة = المتوقّع):
+                  daisy         dandelion     roses         sunflowers    tulips        
+   daisy          122           0             4             1             2             
+   dandelion      4             158           1             10            3             
+   roses          2             1             105           3             9             
+   sunflowers     11            2             4             133           2             
+   tulips         5             0             16            6             130           
+
+   الدقة لكل كلاس:
+     - daisy           122/129  (94.57%)
+     - dandelion       158/176  (89.77%)
+     - roses           105/120  (87.50%)
+     - sunflowers      133/152  (87.50%)
+     - tulips          130/157  (82.80%)
+
+حفظ الملفات ...
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+   تم حفظ الموديل: model\keras_model.h5
+   تم حفظ أسماء الكلاسات: model\labels.txt
+
+=======================================================
+انتهى التدريب بنجاح ✅
+لتجربة الموديل شغّلي:  python predict.py test_images/photo.jpg
+=======================================================

@@ -1,0 +1,13 @@
+# المكتبات المطلوبة لتشغيل المشروع
+# التثبيت:  pip install -r requirements.txt
+
+tensorflow>=2.15
+numpy>=1.23
+pillow>=9.1.0
+matplotlib>=3.5
+flask>=3.0
+
+# ملاحظة:
+# إذا كان لديك Python 3.10 أو 3.11 أو 3.12 فالأفضل استخدام إصدار ثابت ومجرَّب:
+#   pip install tensorflow==2.15.0 "numpy<2.0" pillow matplotlib flask
+# أما مع Python 3.13 فيجب استخدام أحدث إصدار من tensorflow (الكود يدعم Keras 3).

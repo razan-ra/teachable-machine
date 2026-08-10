@@ -1,0 +1,114 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1786205674.427376    6320 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1786205685.526528    6320 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+=======================================================
+تطبيق تصنيف الصور - افتحي المتصفح على العنوان:
+    http://127.0.0.1:5000
+لإيقاف التطبيق: اضغطي Ctrl + C
+=======================================================
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [08/Aug/2026 19:14:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:14:50] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:14:50] "GET /evaluate HTTP/1.1" 200 -
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+127.0.0.1 - - [08/Aug/2026 19:15:08] "POST /predict HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:15:10] "POST /evaluate/run HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:16] "POST /train/start HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:23] "GET /train/start HTTP/1.1" 405 -
+127.0.0.1 - - [08/Aug/2026 19:16:33] "GET /train/start HTTP/1.1" 405 -
+127.0.0.1 - - [08/Aug/2026 19:16:36] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:38] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:38] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:45] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:45] "GET /screenshots/training_curves.png?v=2026-08-08%2018:54 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:45] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:16:45] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:47] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:49] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:51] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:53] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:55] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:57] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:16:59] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:17:01] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:17:03] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:17:46] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:19:23] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:20:49] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:21:19] "POST /train/start HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:21:44] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:23:59] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:25:33] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:26:22] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:11] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:11] "GET /screenshots/training_curves.png?v=2026-08-08%2019:27 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:11] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:28:11] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:18] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:18] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:28:22] "GET /evaluate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:22] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "POST /evaluate/run HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/daisy/1.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/daisy/2.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/daisy/3.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/dandelion/1.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/dandelion/2.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/dandelion/3.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/roses/1.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/roses/2.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/roses/3.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/sunflowers/1.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/sunflowers/2.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/tulips/1.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/sunflowers/3.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/tulips/2.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:30] "GET /test_images/tulips/3.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:40] "POST /evaluate/run HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:48] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:48] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:28:56] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:28:56] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:28:56] "GET /screenshots/training_curves.png?v=2026-08-08%2019:27 HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:28:56] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:45] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:45] "GET /screenshots/training_curves.png?v=2026-08-08%2019:27 HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:33:45] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:33:45] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:48] "POST /train/start HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:48] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:50] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:52] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:54] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:56] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:33:58] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:00] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:02] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:03] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:04] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:04] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:04] "GET /screenshots/training_curves.png?v=2026-08-08%2019:27 HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:04] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:05] "GET /evaluate HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:05] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:08] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:08] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:08] "GET /screenshots/training_curves.png?v=2026-08-08%2019:27 HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:08] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:10] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:12] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:13] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:13] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:13] "GET /screenshots/training_curves.png?v=2026-08-08%2019:27 HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:13] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:15] "GET /train HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:15] "GET /static/style.css HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:15] "GET /screenshots/training_curves.png?v=2026-08-08%2019:27 HTTP/1.1" 304 -
+127.0.0.1 - - [08/Aug/2026 19:34:15] "GET /train/status HTTP/1.1" 200 -
+127.0.0.1 - - [08/Aug/2026 19:34:17] "GET /train/status HTTP/1.1" 200 -

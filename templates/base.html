@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Image Classifier{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a class="brand" href="/">
+            <span class="brand-mark">◈</span>
+            Image Classifier
+        </a>
+        <div class="nav-links">
+            <a href="/" class="{% if page == 'predict' %}active{% endif %}">Predict</a>
+            <a href="/train" class="{% if page == 'train' %}active{% endif %}">Training</a>
+            <a href="/evaluate" class="{% if page == 'evaluate' %}active{% endif %}">Evaluation</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<div class="footer">
+    Deep Learning Image Classification &middot; TensorFlow / Keras &middot; MobileNetV2 Transfer Learning
+</div>
+
+</body>
+</html>

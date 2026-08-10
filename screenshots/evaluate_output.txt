@@ -1,0 +1,40 @@
+$ python evaluate.py
+Loading model ...
+
+Class: daisy
+  1.jpg                -> daisy           (98.42%)  correct
+  2.jpg                -> daisy           (97.74%)  correct
+  3.jpg                -> daisy           (96.76%)  correct
+
+Class: dandelion
+  1.jpg                -> dandelion       (94.68%)  correct
+  2.jpg                -> daisy           (83.42%)  WRONG
+  3.jpg                -> dandelion       (96.16%)  correct
+
+Class: roses
+  1.jpg                -> tulips          (71.93%)  WRONG
+  2.jpg                -> roses           (99.98%)  correct
+  3.jpg                -> roses           (99.62%)  correct
+
+Class: sunflowers
+  1.jpg                -> sunflowers      (78.64%)  correct
+  2.jpg                -> sunflowers      (97.19%)  correct
+  3.jpg                -> sunflowers      (95.78%)  correct
+
+Class: tulips
+  1.jpg                -> tulips          (71.06%)  correct
+  2.jpg                -> roses           (56.46%)  WRONG
+  3.jpg                -> tulips          (93.02%)  correct
+
+=========================================
+Total images   : 15
+Correct        : 12
+Accuracy       : 80.00%
+=========================================
+
+Accuracy per class:
+  - daisy                3/3  (100.00%)
+  - dandelion            2/3  (66.67%)
+  - roses                2/3  (66.67%)
+  - sunflowers           3/3  (100.00%)
+  - tulips               2/3  (66.67%)

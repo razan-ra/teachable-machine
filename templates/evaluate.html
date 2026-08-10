@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% set page = 'evaluate' %}
+{% block title %}Evaluation - Image Classifier{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Model Evaluation</h1>
+    <p>Run the model on every image inside <code>test_images/</code> and compare predictions with the true class.</p>
+</div>
+
+{% if not info.exists %}
+    <div class="alert warn">No trained model found. Open the <strong>Training</strong> page first.</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-head">
+        <h2>Run Evaluation</h2>
+        <span class="hint">Folder name = true class label</span>
+    </div>
+    <div class="card-body">
+        <div class="form-row">
+            <button class="btn" id="run-btn" onclick="runEvaluation()">Run Evaluation</button>
+            <span class="hint" id="run-hint">Images are read from test_images/&lt;class name&gt;/</span>
+        </div>
+    </div>
+</div>
+
+<div id="results" style="display:none;">
+
+    <!-- ---------------- Summary ---------------- -->
+    <div class="card" style="margin-top:20px;">
+        <div class="card-head"><h2>Overall Results</h2><span class="badge ok">Completed</span></div>
+        <div class="grid grid-3" style="gap:0;">
+            <div class="stat"><div class="value ok" id="stat-accuracy">-</div><div class="label">Accuracy</div></div>
+            <div class="stat"><div class="value" id="stat-correct">-</div><div class="label">Correct</div></div>
+            <div class="stat"><div class="value" id="stat-total">-</div><div class="label">Total images</div></div>
+        </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:20px;">
+
+        <!-- ---------------- Per class ---------------- -->
+        <div class="card">
+            <div class="card-head"><h2>Accuracy per Class</h2></div>
+            <div class="card-body" id="per-class"></div>
+        </div>
+
+        <!-- ---------------- Details ---------------- -->
+        <div class="card">
+            <div class="card-head"><h2>Prediction Details</h2><span class="hint" id="errors-hint"></span></div>
+            <div class="card-body" style="padding:0;max-height:520px;overflow-y:auto;">
+                <table>
+                    <thead>
+                        <tr><th></th><th>True</th><th>Predicted</th><th class="num">Conf.</th><th></th></tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="error-box"></div>
+
+<script>
+    function runEvaluation() {
+        const btn = document.getElementById('run-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Evaluating...';
+        document.getElementById('error-box').innerHTML = '';
+
+        fetch('/evaluate/run', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => {
+                btn.disabled = false;
+                btn.textContent = 'Run Evaluation';
+
+                if (data.error) {
+                    document.getElementById('error-box').innerHTML =
+                        '<div class="alert error" style="margin-top:20px;">' + data.error + '</div>';
+                    return;
+                }
+
+                show(data);
+            });
+    }
+
+    function show(data) {
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('stat-accuracy').textContent = data.accuracy + '%';
+        document.getElementById('stat-correct').textContent = data.correct;
+        document.getElementById('stat-total').textContent = data.total;
+
+        // شريط لكل كلاس
+        document.getElementById('per-class').innerHTML = data.summary.map(item => `
+            <div class="bar-row">
+                <div class="bar-top">
+                    <span class="name">${item.name}</span>
+                    <span class="pct">${item.correct}/${item.total} — ${item.accuracy}%</span>
+                </div>
+                <div class="bar"><span style="width:${item.accuracy}%"></span></div>
+            </div>`).join('');
+
+        // جدول التفاصيل
+        document.getElementById('rows').innerHTML = data.rows.map(row => `
+            <tr>
+                <td><img src="${row.image}" class="thumb"></td>
+                <td class="capital">${row.true}</td>
+                <td class="capital">${row.predicted}</td>
+                <td class="num">${row.confidence}%</td>
+                <td>${row.correct
+                    ? '<span class="badge ok">correct</span>'
+                    : '<span class="badge no">wrong</span>'}</td>
+            </tr>`).join('');
+
+        const errors = data.total - data.correct;
+        document.getElementById('errors-hint').textContent =
+            errors === 0 ? 'no errors' : errors + ' misclassified';
+
+        document.getElementById('run-hint').textContent =
+            'Report saved to screenshots/';
+    }
+</script>
+
+{% endblock %}

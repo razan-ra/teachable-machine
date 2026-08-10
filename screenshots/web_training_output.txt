@@ -1,0 +1,67 @@
+Training Log - 2026-08-08 19:27:09
+=======================================================
+
+Starting training for 5 epochs ...
+
+=======================================================
+Image Classification - Model Training
+TensorFlow version: 2.21.0
+Device: CPU (slower than GPU but works fine)
+=======================================================
+[1/6] Loading local dataset ...
+   Dataset path : dataset\flower_photos
+   Classes found:
+      - daisy           633 images
+      - dandelion       898 images
+      - roses           641 images
+      - sunflowers      699 images
+      - tulips          799 images
+   Total images : 3670
+[2/6] Removing corrupted images ...
+   Corrupted images removed: 0
+[3/6] Loading and preparing images ...
+Found 3670 files belonging to 5 classes.
+Using 2936 files for training.
+Found 3670 files belonging to 5 classes.
+Using 734 files for validation.
+   Class names: ['daisy', 'dandelion', 'roses', 'sunflowers', 'tulips']
+[4/6] Building the model ...
+[5/6] Training for 5 epochs ...
+   This may take several minutes, please wait.
+C:\Users\H\AppData\Roaming\Python\Python313\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/5
+92/92 ━━━━━━━━━━━━━━━━━━━━ 67s 672ms/step - accuracy: 0.6843 - loss: 0.8610 - val_accuracy: 0.8120 - val_loss: 0.5094
+Epoch 2/5
+92/92 ━━━━━━━━━━━━━━━━━━━━ 60s 652ms/step - accuracy: 0.8334 - loss: 0.4671 - val_accuracy: 0.8651 - val_loss: 0.4020
+Epoch 3/5
+92/92 ━━━━━━━━━━━━━━━━━━━━ 60s 649ms/step - accuracy: 0.8573 - loss: 0.3904 - val_accuracy: 0.8747 - val_loss: 0.3676
+Epoch 4/5
+92/92 ━━━━━━━━━━━━━━━━━━━━ 61s 657ms/step - accuracy: 0.8706 - loss: 0.3532 - val_accuracy: 0.8774 - val_loss: 0.3459
+Epoch 5/5
+92/92 ━━━━━━━━━━━━━━━━━━━━ 60s 655ms/step - accuracy: 0.8869 - loss: 0.3086 - val_accuracy: 0.8760 - val_loss: 0.3460
+   Training curves saved to: screenshots/training_curves.png
+[6/6] Evaluating the model ...
+   Loss     : 0.3460
+   Accuracy : 87.60%
+   Confusion Matrix (rows = true class, columns = predicted):
+                  daisy         dandelion     roses         sunflowers    tulips
+   daisy          121           1             4             0             3
+   dandelion      5             159           2             6             4
+   roses          2             1             103           4             10
+   sunflowers     13            1             5             128           5
+   tulips         3             0             17            5             132
+   Accuracy per class:
+     - daisy           121/129  (93.80%)
+     - dandelion       159/176  (90.34%)
+     - roses           103/120  (85.83%)
+     - sunflowers      128/152  (84.21%)
+     - tulips          132/157  (84.08%)
+Saving files ...
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`.
+   Model saved to: model\keras_model.h5
+   Labels saved to: model\labels.txt
+=======================================================
+Training completed successfully.
+Try it with:  python predict.py test_images/photo.jpg
+=======================================================

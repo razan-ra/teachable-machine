@@ -1,0 +1,31 @@
+Model Evaluation Report - 2026-08-08 19:28:40
+=======================================================
+
+  daisy        1.jpg      -> daisy          98.42%  correct
+  daisy        2.jpg      -> daisy          97.74%  correct
+  daisy        3.jpg      -> daisy          96.76%  correct
+  dandelion    1.jpg      -> dandelion      94.68%  correct
+  dandelion    2.jpg      -> daisy          83.42%  WRONG
+  dandelion    3.jpg      -> dandelion      96.16%  correct
+  roses        1.jpg      -> tulips         71.93%  WRONG
+  roses        2.jpg      -> roses          99.98%  correct
+  roses        3.jpg      -> roses          99.62%  correct
+  sunflowers   1.jpg      -> sunflowers     78.64%  correct
+  sunflowers   2.jpg      -> sunflowers     97.19%  correct
+  sunflowers   3.jpg      -> sunflowers     95.78%  correct
+  tulips       1.jpg      -> tulips         71.06%  correct
+  tulips       2.jpg      -> roses          56.46%  WRONG
+  tulips       3.jpg      -> tulips         93.02%  correct
+
+=======================================================
+Total images   : 15
+Correct        : 12
+Accuracy       : 80.00%
+=======================================================
+
+Accuracy per class:
+  - daisy           3/3  (100.00%)
+  - dandelion       2/3  (66.67%)
+  - roses           2/3  (66.67%)
+  - sunflowers      3/3  (100.00%)
+  - tulips          2/3  (66.67%)

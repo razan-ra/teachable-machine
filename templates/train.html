@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% set page = 'train' %}
+{% block title %}Training - Image Classifier{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Model Training</h1>
+    <p>Train the classification model using MobileNetV2 transfer learning on the flower dataset.</p>
+</div>
+
+<div class="grid grid-2">
+
+    <!-- ---------------- Controls ---------------- -->
+    <div class="card">
+        <div class="card-head">
+            <h2>Training Configuration</h2>
+            <span class="badge idle" id="status-badge">Idle</span>
+        </div>
+        <div class="card-body">
+
+            <div class="form-row" style="margin-bottom:18px;">
+                <label for="epochs">Epochs</label>
+                <select id="epochs">
+                    <option value="3">3 — fast (~3 min)</option>
+                    <option value="5" selected>5 — recommended (~5 min)</option>
+                    <option value="10">10 — best accuracy (~10 min)</option>
+                </select>
+            </div>
+
+            <button class="btn full" id="start-btn" onclick="startTraining()">
+                Start Training
+            </button>
+
+            <div class="alert info" style="margin:18px 0 0;font-size:13px;">
+                The dataset (218 MB) is downloaded automatically on the first run.
+                Training runs on the CPU and takes about one minute per epoch.
+                Results are saved to <code>model/</code> and <code>screenshots/</code>.
+            </div>
+
+            <div style="font-size:12.5px;color:var(--muted);margin:20px 0 10px;">PIPELINE STEPS</div>
+            <table>
+                <tbody>
+                    <tr><td>1</td><td>Download &amp; extract dataset</td></tr>
+                    <tr><td>2</td><td>Remove corrupted images</td></tr>
+                    <tr><td>3</td><td>Split 80% train / 20% validation</td></tr>
+                    <tr><td>4</td><td>Build MobileNetV2 model</td></tr>
+                    <tr><td>5</td><td>Train the classifier head</td></tr>
+                    <tr><td>6</td><td>Evaluate &amp; save the model</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ---------------- Console ---------------- -->
+    <div class="card">
+        <div class="card-head">
+            <h2>Training Log</h2>
+            <span class="hint" id="log-hint">live output</span>
+        </div>
+        <div class="card-body">
+            <div class="console" id="console"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ---------------- Curves ---------------- -->
+<div class="card" style="margin-top:20px;">
+    <div class="card-head">
+        <h2>Training Curves</h2>
+        <span class="hint">Accuracy and loss per epoch</span>
+    </div>
+    <div class="card-body">
+        {% if curves %}
+            <img src="/screenshots/training_curves.png?v={{ info.date }}" class="curves" id="curves" alt="training curves">
+        {% else %}
+            <div class="empty">
+                <div class="icon">📈</div>
+                Curves will appear here after the first training run.
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    const consoleBox = document.getElementById('console');
+    const startBtn = document.getElementById('start-btn');
+    const badge = document.getElementById('status-badge');
+    let timer = null;
+
+    function startTraining() {
+        const epochs = parseInt(document.getElementById('epochs').value);
+
+        fetch('/train/start', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ epochs: epochs })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (!data.started) { alert(data.message); return; }
+            setRunning(true);
+            timer = setInterval(poll, 2000);
+            poll();
+        });
+    }
+
+    function setRunning(running) {
+        startBtn.disabled = running;
+        startBtn.innerHTML = running
+            ? '<span class="spinner"></span> Training in progress...'
+            : 'Start Training';
+        badge.className = running ? 'badge ok' : 'badge idle';
+        badge.textContent = running ? 'Running' : 'Idle';
+    }
+
+    function poll() {
+        fetch('/train/status')
+            .then(r => r.json())
+            .then(data => {
+                consoleBox.textContent = data.log;
+                consoleBox.scrollTop = consoleBox.scrollHeight;
+
+                if (!data.running && timer) {
+                    clearInterval(timer);
+                    timer = null;
+                    setRunning(false);
+                    badge.className = data.finished ? 'badge ok' : 'badge no';
+                    badge.textContent = data.finished ? 'Completed' : 'Failed';
+                    if (data.finished) setTimeout(() => location.reload(), 1500);
+                }
+            });
+    }
+
+    // إذا كان التدريب يعمل مسبقاً (مثلاً بعد تحديث الصفحة) نتابعه
+    fetch('/train/status').then(r => r.json()).then(data => {
+        if (data.running) {
+            setRunning(true);
+            consoleBox.textContent = data.log;
+            timer = setInterval(poll, 2000);
+        } else if (data.log) {
+            consoleBox.textContent = data.log;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+    });
+</script>
+
+{% endblock %}
