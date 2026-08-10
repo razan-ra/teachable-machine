@@ -4,8 +4,7 @@
 
 **الموديل المُنفَّذ في هذا المشروع:** تصنيف 5 أنواع من الزهور بدقة **87.60%**.
 
-> **الطالبة:** Razan Ayed Dawi Al-Ziyadi · **المشرف الأكاديمي:** وائل الغامدي · **مشرف التدريب:** وسام منشي · **الجهة:** Smart Methods
-
+> **الطالبة: Razan Ayed Dawi Al-Ziyadi 
 ---
 
 ## 📋 فهرس المحتويات
@@ -583,9 +582,4 @@ git push -u origin main
 ---
 
 ## معلومات المشروع
-
-- **اسم الطالبة:** Razan Ayed Dawi Al-Ziyadi — رزان عايد داوي الزيادي
-- **المشرف الأكاديمي:** وائل الغامدي
-- **مشرف التدريب (الجهة):** وسام منشي
-- **الجهة:** Smart Methods — الأساليب الذكية
-- **الأدوات المستخدمة:** Python · TensorFlow / Keras · MobileNetV2 · Anaconda · VS Code · Google Colab · Teachable Machine · Git & GitHub
+*الأدوات المستخدمة:** Python · TensorFlow / Keras · MobileNetV2 · Anaconda · VS Code · Google Colab · Teachable Machine · Git & GitHub
